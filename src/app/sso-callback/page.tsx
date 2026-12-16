@@ -10,6 +10,10 @@ export default function SSOCallbackPage() {
           <p className="text-xs text-slate-400 mt-1">Finalizing your secure NEET CBT session</p>
         </div>
       </div>
+      {/* Clerk Smart CAPTCHA mount point: the OAuth -> sign-up transfer that
+          happens on this callback is bot-protected on this instance. */}
+      <div id="clerk-captcha" className="flex justify-center empty:hidden mt-4" />
+
       <AuthenticateWithRedirectCallback
         signInForceRedirectUrl="/dashboard"
         signUpForceRedirectUrl="/dashboard"

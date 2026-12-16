@@ -292,6 +292,12 @@ export default function CustomSignUpForm() {
           </div>
         </div>
 
+        {/* Clerk Smart CAPTCHA (Cloudflare Turnstile) mount point.
+            Bot protection is enabled on this Clerk instance, and custom
+            sign-up flows must provide this node or `signUp.create()` — and the
+            OAuth sign-in -> sign-up transfer — fail with a captcha error. */}
+        <div id="clerk-captcha" className="flex justify-center empty:hidden" />
+
         <button
           type="submit"
           disabled={loading || googleLoading}

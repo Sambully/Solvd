@@ -128,6 +128,11 @@ export default function CustomSignInForm() {
         <span>Continue with Google</span>
       </button>
 
+      {/* Clerk Smart CAPTCHA (Cloudflare Turnstile) mount point.
+          Needed here too: when a Google account does not match an existing
+          sign-in, Clerk transfers the flow to sign-up, which is bot-protected. */}
+      <div id="clerk-captcha" className="flex justify-center empty:hidden mt-4" />
+
       {/* Divider */}
       <div className="relative my-6">
         <div className="absolute inset-0 flex items-center">
